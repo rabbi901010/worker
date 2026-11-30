@@ -1,13 +1,12 @@
 import { useEffect, useMemo, useState } from "react";
 import {
-  onAuthStateChanged, signInWithEmailAndPassword, signOut, User
+  onAuthStateChanged, signInWithEmailAndPassword, signOut
 } from "firebase/auth";
+import type { User } from "firebase/auth";
 import {
   collection, doc, getDoc, getDocs, query, where, setDoc, increment,
   serverTimestamp
 } from "firebase/firestore";
-import { Search, Users, CalendarDays, LogOut, Plus, Printer, Languages, ShieldCheck } from "lucide-react";
-import { ADMIN_UID, auth, db } from "./firebase";
 
 type LeaveType = "CL" | "SL" | "A";
 type Employee = { cardNumber: string; name: string; section: string; designation?: string };
