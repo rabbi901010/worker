@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="bn">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#142b4a">
+  <meta name="description" content="Admin-only Employee Attendance Management Dashboard">
+  <title>PeopleDesk | Attendance Management</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div id="toast-region" class="toast-region" aria-live="polite"></div>
+
+  <main id="login-view" class="login-layout">
+    <section class="login-brand-panel">
+      <div class="brand-lockup brand-lockup-light"><span class="brand-mark">P</span><span>PeopleDesk</span></div>
+      <div class="login-brand-copy">
+        <span class="eyebrow">PEOPLE OPERATIONS</span>
+        <h1>আপনার টিমের উপস্থিতি, এখন এক জায়গায়।</h1>
+        <p>দৈনিক হাজিরা, কর্মী ব্যবস্থাপনা এবং মাসিক রিপোর্ট—সহজ ও গোছানো একটি HR dashboard-এ।</p>
+      </div>
+      <div class="brand-footer">ATTENDANCE MANAGEMENT <span>•</span> SECURE HR WORKSPACE</div>
+    </section>
+    <section class="login-form-panel">
+      <div class="login-card">
+        <div class="brand-lockup brand-lockup-dark"><span class="brand-mark">P</span><span>PeopleDesk</span></div>
+        <span class="eyebrow">ADMIN WORKSPACE</span>
+        <h2>স্বাগতম</h2>
+        <p class="muted">আপনার Admin email ও password দিয়ে প্রবেশ করুন।</p>
+        <form id="login-form" class="form-stack">
+          <label>Email address<input id="login-email" type="email" autocomplete="username" placeholder="admin@company.com" required></label>
+          <label>Password<input id="login-password" type="password" autocomplete="current-password" placeholder="আপনার পাসওয়ার্ড" required minlength="6"></label>
+          <button id="login-submit" class="btn btn-primary btn-full" type="submit">Sign in <span>→</span></button>
+        </form>
+        <button id="forgot-password" class="text-button" type="button">পাসওয়ার্ড ভুলে গেছেন?</button>
+        <div class="login-note"><span class="lock-dot">▣</span> শুধু অনুমোদিত HR/Admin ব্যবহারকারীদের জন্য</div>
+        <p id="login-error" class="form-error" role="alert"></p>
+      </div>
+    </section>
+  </main>
+
+  <div id="app-view" class="app-layout" hidden>
+    <aside id="sidebar" class="sidebar">
+      <div class="sidebar-top">
+        <div class="brand-lockup brand-lockup-light"><span class="brand-mark">P</span><span>PeopleDesk</span></div>
+        <button id="sidebar-close" class="icon-button sidebar-close" aria-label="Close menu">×</button>
+      </div>
+      <div class="workspace-label">WORKSPACE</div>
+      <nav class="side-nav" aria-label="Main navigation">
+        <button class="nav-item active" data-page="dashboard"><span class="nav-icon">▦</span> Dashboard</button>
+        <button class="nav-item" data-page="attendance"><span class="nav-icon">▣</span> Attendance</button>
+        <button class="nav-item" data-page="employees"><span class="nav-icon">♙</span> Employees</button>
+        <button class="nav-item" data-page="reports"><span class="nav-icon">▤</span> Reports</button>
+      </nav>
+      <div class="sidebar-bottom">
+        <div class="sidebar-help"><div class="help-icon">?</div><div><strong>Need help?</strong><small>See setup guide in README</small></div></div>
+        <div class="sidebar-version">PEOPLEDESK <span>v1.0</span></div>
+      </div>
+    </aside>
+
+    <div id="sidebar-scrim" class="sidebar-scrim"></div>
+    <section class="main-column">
+      <header class="topbar">
+        <div class="topbar-left">
+          <button id="menu-toggle" class="icon-button menu-toggle" aria-label="Open menu">☰</button>
+          <div><div class="breadcrumb">Workspace <span>/</span> <strong id="breadcrumb-current">Dashboard</strong></div><div class="topbar-date" id="topbar-date"></div></div>
+        </div>
+        <div class="topbar-right">
+          <div class="topbar-user"><div class="avatar">HR</div><div><strong id="admin-name">HR Admin</strong><small>Administrator</small></div></div>
+          <button id="signout-button" class="btn btn-outline btn-signout" type="button">Sign out</button>
+        </div>
+      </header>
+      <main id="page-content" class="page-content" tabindex="-1"></main>
+      <footer class="main-footer"><span>© <span id="footer-year"></span> PeopleDesk</span><span>Attendance made clear.</span></footer>
+    </section>
+  </div>
+
+  <div id="employee-modal" class="modal-backdrop" hidden>
+    <section class="modal-card" role="dialog" aria-modal="true" aria-labelledby="employee-modal-title">
+      <div class="modal-heading"><div><span class="eyebrow">EMPLOYEE DETAILS</span><h2 id="employee-modal-title">Add employee</h2></div><button id="modal-close" class="icon-button" aria-label="Close">×</button></div>
+      <form id="employee-form" class="modal-form">
+        <input id="employee-original-code" type="hidden">
+        <div class="form-grid">
+          <label>Employee ID <input id="employee-code" required maxlength="32" placeholder="EMP-001"></label>
+          <label>Employee name <input id="employee-name" required maxlength="100" placeholder="কর্মীর নাম"></label>
+          <label>Department <input id="employee-department" required maxlength="80" placeholder="Production"></label>
+          <label>Designation <input id="employee-designation" maxlength="80" placeholder="Operator"></label>
+          <label>Joining date <input id="employee-joining" type="date"></label>
+          <label>Status <select id="employee-active"><option value="true">Active</option><option value="false">Inactive</option></select></label>
+        </div>
+        <div class="modal-actions"><button id="modal-cancel" class="btn btn-outline" type="button">Cancel</button><button id="employee-save" class="btn btn-primary" type="submit">Save employee</button></div>
+        <p id="employee-form-error" class="form-error" role="alert"></p>
+      </form>
+    </section>
+  </div>
+
+  <script type="module" src="app.js"></script>
+</body>
+</html>
