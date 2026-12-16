@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="bn"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>PeopleDesk v3.5 | Worker & Leave Management</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="./styles.css?v=3.5"></head><body>
+<div id="toast" class="toast"></div>
+<section id="login-view" class="login-wrap"><form id="login-form" class="login-card">
+<div class="brand"><span class="brand-mark">P</span> PeopleDesk</div><p class="eyebrow">WORKER & LEAVE MANAGEMENT</p><h1>Admin Login</h1>
+<label>Email<input id="email" type="email" required autocomplete="username"></label><label>Password<input id="password" type="password" required autocomplete="current-password"></label>
+<button id="login-submit" class="btn primary full">Sign in</button><p id="login-error" class="error"></p></form></section>
+<div id="app" hidden data-ready=""><aside class="sidebar"><div class="brand"><span class="brand-mark">P</span> PeopleDesk</div>
+<div class="side-caption">MAIN MENU</div><button class="nav active" data-page="dashboard">▦ <span>Dashboard</span></button>
+<button class="nav" data-page="workers">♙ <span>Worker</span></button><button class="nav" data-page="status">＋ <span>Status</span></button>
+<button class="nav" data-page="tokens">▤ <span>Leave Token</span></button><button class="nav" data-page="history">◷ <span>History</span></button>
+<div class="side-caption">PREFERENCES</div><button class="nav" data-page="settings">⚙ <span>Settings</span></button>
+<div class="side-bottom"><div class="account-label">Signed in as</div><div id="user-label" class="user-email"></div><button id="logout" class="btn ghost full">Sign out</button></div></aside>
+<main class="main"><header class="topbar"><div><small>PEOPLEDESK / <span id="page-name">DASHBOARD</span></small><h1 id="page-title">Dashboard</h1></div><div class="today" id="today-label"></div></header>
+<section id="page-dashboard" class="page">
+<div class="stats"><article class="stat"><span>Total Worker</span><strong id="stat-workers">0</strong><small>Registered workers</small></article><article class="stat"><span>Today Leave</span><strong id="stat-leave">0</strong><small>CL + SL</small></article><article class="stat"><span>Today Absent</span><strong id="stat-absent">0</strong><small>Absent workers</small></article></div>
+<div class="panel"><div class="panel-head"><div><h2>Recent Status</h2><p>সর্বশেষ সংরক্ষিত ছুটির তথ্য</p></div><button class="btn primary" data-goto="status">＋ Add Status</button></div><div class="table-wrap"><table><thead><tr><th>Card Number</th><th>Name</th><th>Type</th><th>Date</th><th>Days</th></tr></thead><tbody id="recent-list"></tbody></table></div></div>
+</section>
+<section id="page-workers" class="page" hidden><div class="panel"><div class="panel-head"><div><h2>Worker List</h2><p>কর্মচারীর তথ্য সংরক্ষণ ও সম্পাদনা করুন</p></div><button id="add-worker" class="btn primary">＋ Add Worker</button></div>
+<div class="searchbar"><input id="worker-search" placeholder="নাম অথবা Card Number দিয়ে খুঁজুন"></div><div class="table-wrap"><table><thead><tr><th>Card Number</th><th>Name</th><th>পদবী</th><th>Section</th><th>Line</th><th>Join Date</th><th>Action</th></tr></thead><tbody id="worker-list"></tbody></table></div></div></section>
+<section id="page-status" class="page" hidden><div class="panel"><div class="panel-head"><div><h2>Add Status</h2><p>কার্ড নাম্বার দিলে কর্মীর তথ্য অটো পূরণ হবে</p></div></div>
+<form id="leave-form" class="form-grid"><input id="edit-id" type="hidden">
+<label>Card Number<input id="leave-card" required autocapitalize="characters" list="worker-cards" placeholder="OPT68253"><datalist id="worker-cards"></datalist></label>
+<label>নাম<input id="leave-name" required></label><label>পদবী<input id="leave-designation"></label>
+<label>Leave Type<select id="leave-code"><option value="CL">CL — Casual Leave</option><option value="SL">SL — Sick / Medical Leave</option><option value="A">A — Absent</option></select></label>
+<label>Start Date<input id="leave-start" type="date" required></label><label>End Date (optional)<input id="leave-end" type="date"></label>
+<label>Total Days<input id="leave-total" readonly value="1"></label><label>Section<input id="leave-section" required placeholder="Swing / Quality / Cutting"></label>
+<label id="leave-line-wrap">Line<select id="leave-line"><option value="">Select Line</option></select></label>
+<div class="form-actions"><button class="btn primary" type="submit">Save Status</button><button class="btn ghost" id="clear-status" type="reset">Clear</button></div><p id="form-error" class="error"></p></form></div></section>
+<section id="page-tokens" class="page" hidden><div class="panel"><div class="panel-head"><div><h2>Leave Token</h2><p>এক বা একাধিক Card Number দিয়ে টোকেন তৈরি করুন</p></div><button id="print-tokens" class="btn primary">Print / PDF</button></div>
+<div class="token-search"><input id="token-search" type="text" autocapitalize="characters" placeholder="Card Number (comma separated)"><button id="find-tokens" class="btn primary">Search Token</button><span class="year-fixed" id="token-current-year"></span></div><p id="token-info" class="muted"></p><div id="token-pages"></div><div class="pagination" id="token-pagination"></div></div></section>
+<section id="page-history" class="page" hidden><div class="panel"><div class="panel-head"><div><h2>Status History</h2><p>প্রতিটি এন্ট্রি আলাদাভাবে সংরক্ষিত থাকবে; পরে Edit করতে পারবেন</p></div></div>
+<div class="searchbar"><input id="history-search" placeholder="Card Number / Name দিয়ে সার্চ করুন"><select id="history-type"><option value="">সব Status</option><option>CL</option><option>SL</option><option>A</option></select></div>
+<div class="table-wrap"><table><thead><tr><th>Card Number</th><th>Name</th><th>Status</th><th>Start</th><th>End</th><th>Days</th><th>Action</th></tr></thead><tbody id="history-list"></tbody></table></div><div class="pagination" id="history-pagination"></div></div></section>
+<section id="page-settings" class="page" hidden><div class="panel"><h2>Settings</h2><p>PeopleDesk-এর সাধারণ সেটিংস</p><form id="settings-form" class="form-grid">
+<label>Company / Factory Name<input id="company-name" placeholder="Company Name"></label>
+<label>প্রতি পেজে টোকেন<input id="tokens-per-page" type="number" min="1" max="100" value="16"></label><label>A4 Portrait-এ প্রতি লাইনে টোকেন<input id="tokens-per-row" type="number" min="1" max="6" value="2"></label>
+<div class="form-actions"><button class="btn primary">Save Settings</button></div></form></div></section>
+</main></div>
+<div id="worker-modal" class="modal-bg" hidden><form id="worker-form" class="modal"><div class="panel-head"><h2 id="worker-modal-title">Add Worker</h2><button type="button" class="x" id="close-worker">×</button></div><input id="worker-edit-id" type="hidden">
+<div class="form-grid"><label>নাম<input id="worker-name" required></label><label>Card Number<input id="worker-card" required autocapitalize="characters"></label><label>পদবী<input id="worker-designation" required></label>
+<label>Section<input id="worker-section" required placeholder="Swing / Quality / Cutting"></label>
+<label id="worker-line-wrap">Line<select id="worker-line"></select></label><label>Join Date<input id="worker-join" type="date" required></label></div>
+<div class="form-actions"><button class="btn primary">Save Worker</button></div><p id="worker-error" class="error"></p></form></div>
+<script type="module" src="./app.js?v=3.5"></script></body></html>
